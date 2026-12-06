@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- For configuration (user secrets, environment variables, command line). -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="dbup-sqlserver" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The SQL scripts in /database are the source of truth for the schema. -->
+    <None Include="..\..\..\database\schema\*.sql" LinkBase="database\schema" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\..\database\seed\*.sql" LinkBase="database\seed" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
