@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <!-- Shared with WeirdPlaces.Migrator so both read the same local connection string. -->
+    <UserSecretsId>weird-places-dev</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\WeirdPlaces.SharedKernel\WeirdPlaces.SharedKernel.csproj" />
+    <ProjectReference Include="..\Modules\WeirdPlaces.Modules.Identity\WeirdPlaces.Modules.Identity.csproj" />
+    <ProjectReference Include="..\Modules\WeirdPlaces.Modules.Geo\WeirdPlaces.Modules.Geo.csproj" />
+    <ProjectReference Include="..\Modules\WeirdPlaces.Modules.Places\WeirdPlaces.Modules.Places.csproj" />
+    <ProjectReference Include="..\Modules\WeirdPlaces.Modules.Collections\WeirdPlaces.Modules.Collections.csproj" />
+    <ProjectReference Include="..\Modules\WeirdPlaces.Modules.Itineraries\WeirdPlaces.Modules.Itineraries.csproj" />
+  </ItemGroup>
+</Project>

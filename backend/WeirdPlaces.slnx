@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WeirdPlaces.Api/WeirdPlaces.Api.csproj" />
+    <Project Path="src/WeirdPlaces.Migrator/WeirdPlaces.Migrator.csproj" />
+    <Project Path="src/WeirdPlaces.SharedKernel/WeirdPlaces.SharedKernel.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/">
+    <Project Path="src/Modules/WeirdPlaces.Modules.Identity/WeirdPlaces.Modules.Identity.csproj" />
+    <Project Path="src/Modules/WeirdPlaces.Modules.Geo/WeirdPlaces.Modules.Geo.csproj" />
+    <Project Path="src/Modules/WeirdPlaces.Modules.Places/WeirdPlaces.Modules.Places.csproj" />
+    <Project Path="src/Modules/WeirdPlaces.Modules.Collections/WeirdPlaces.Modules.Collections.csproj" />
+    <Project Path="src/Modules/WeirdPlaces.Modules.Itineraries/WeirdPlaces.Modules.Itineraries.csproj" />
+  </Folder>
+</Solution>
