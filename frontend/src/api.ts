@@ -21,6 +21,7 @@ export type PlaceDetail = {
   id: string; slug: string; name: string; tagline: string | null; weirdnessLevel: number
   localName: string | null; description: string | null; whyItsWeird: string | null
   howToFind: string | null; insiderTip: string | null; priceLevel: number | null
+  isCult: boolean | null
   typicalVisitMinutes: number | null; status: string; primaryCategory: Category
   otherCategories: Category[]; moods: (Mood & { intensity: number })[]; tags: Tag[]
   neighborhood: Neighborhood | null
@@ -43,7 +44,7 @@ export type NewPlace = {
   name: string; slug?: string; localName?: string; tagline?: string; description?: string
   whyItsWeird?: string; howToFind?: string; insiderTip?: string
   category: string; neighborhood?: string; weirdnessLevel: number; priceLevel?: number
-  isHiddenGem: boolean; isSurpriseEligible: boolean; typicalVisitMinutes?: number
+  isHiddenGem: boolean; isSurpriseEligible: boolean; isCult?: boolean; typicalVisitMinutes?: number
   latitude: number; longitude: number; address?: string; localAddress?: string
   website?: string; instagramHandle?: string; phone?: string; hoursNote?: string
   moods: { slug: string; intensity: number }[]; tags: string[]; publish: boolean

@@ -27,7 +27,7 @@ export function AddPlacePage() {
     name: '', slug: '', localName: '', tagline: '', description: '', whyItsWeird: '', howToFind: '', insiderTip: '',
     category: '', neighborhood: '', weirdnessLevel: '3', priceLevel: '', typicalVisitMinutes: '',
     latitude: '', longitude: '', address: '', localAddress: '', website: '', instagramHandle: '', phone: '', hoursNote: '',
-    isHiddenGem: false, isSurpriseEligible: true, publish: true,
+    isHiddenGem: false, isSurpriseEligible: true, isCult: false, publish: true,
   })
   const [moods, setMoods] = useState<Record<string, number>>({})
   const [tags, setTags] = useState<string[]>([])
@@ -60,7 +60,7 @@ export function AddPlacePage() {
       description: text(form.description), whyItsWeird: text(form.whyItsWeird), howToFind: text(form.howToFind), insiderTip: text(form.insiderTip),
       category: form.category, neighborhood: text(form.neighborhood), weirdnessLevel: Number(form.weirdnessLevel),
       priceLevel: num(form.priceLevel), isHiddenGem: form.isHiddenGem, isSurpriseEligible: form.isSurpriseEligible,
-      typicalVisitMinutes: num(form.typicalVisitMinutes), latitude: latitude!, longitude: longitude!,
+      isCult: form.isCult, typicalVisitMinutes: num(form.typicalVisitMinutes), latitude: latitude!, longitude: longitude!,
       address: text(form.address), localAddress: text(form.localAddress), website: text(form.website),
       instagramHandle: text(form.instagramHandle), phone: text(form.phone), hoursNote: text(form.hoursNote),
       moods: Object.entries(moods).map(([slug, intensity]) => ({ slug, intensity })), tags, publish: form.publish,
@@ -150,6 +150,7 @@ export function AddPlacePage() {
 
       <fieldset><legend>Publishing</legend>
         <label className="check"><input type="checkbox" checked={form.isHiddenGem} onChange={e => set('isHiddenGem', e.target.checked)} /> Hidden gem</label>
+        <label className="check"><input type="checkbox" checked={form.isCult} onChange={e => set('isCult', e.target.checked)} /> Cult place</label>
         <label className="check"><input type="checkbox" checked={form.isSurpriseEligible} onChange={e => set('isSurpriseEligible', e.target.checked)} /> Can appear in Surprise Me</label>
         <label className="check"><input type="checkbox" checked={form.publish} onChange={e => set('publish', e.target.checked)} /> Publish now (untick to save as a draft)</label>
       </fieldset>

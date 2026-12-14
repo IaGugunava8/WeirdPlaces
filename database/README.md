@@ -7,6 +7,7 @@ SQL Server, one database, one SQL schema per backend module.
 | `schema/001_initial_schema.sql` | Creates all schemas, tables, constraints, indexes. Run against an empty DB. |
 | `schema/002_user_passwords.sql` | Adds `PasswordHash` to `identity.Users` for sign-in. |
 | `seed/001_reference_data.sql` | Tbilisi, 14 neighborhoods, categories, moods, tags. Re-runnable. |
+| `seed/002_sample_places.sql` | Sample Tbilisi places, collections and an itinerary (draft content). Re-runnable. |
 
 These scripts are the **source of truth** for the schema. `backend/src/WeirdPlaces.Migrator`
 applies them with DbUp: schema scripts run once each, in name order; seed scripts run every time.
@@ -19,7 +20,9 @@ Running the scripts by hand also works:
 
 ```bash
 sqlcmd -S localhost -d WeirdPlaces -i schema/001_initial_schema.sql
+sqlcmd -S localhost -d WeirdPlaces -i schema/002_user_passwords.sql
 sqlcmd -S localhost -d WeirdPlaces -i seed/001_reference_data.sql
+sqlcmd -S localhost -d WeirdPlaces -i seed/002_sample_places.sql
 ```
 
 ## Modules

@@ -239,7 +239,7 @@ internal static class PlaceEndpoints
 
         return new PlaceDetail(
             p.Id, p.Slug, p.Name, p.LocalName, p.Tagline, p.Description, p.WhyItsWeird, p.HowToFind, p.InsiderTip,
-            p.WeirdnessLevel, p.PriceLevel, p.IsHiddenGem, p.TypicalVisitMinutes, p.Status,
+            p.WeirdnessLevel, p.PriceLevel, p.IsHiddenGem, p.IsCult, p.TypicalVisitMinutes, p.Status,
             row.Primary, row.Others, row.Moods, row.Tags, neighborhood,
             new PlaceLocationDto(row.Latitude, row.Longitude, p.Address, p.LocalAddress),
             new PlaceContactDto(p.Website, p.InstagramHandle, p.Phone),

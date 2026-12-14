@@ -32,6 +32,7 @@ internal sealed record PlaceDetail(
     byte WeirdnessLevel,
     byte? PriceLevel,
     bool IsHiddenGem,
+    bool? IsCult,
     short? TypicalVisitMinutes,
     PlaceStatus Status,
     CategoryDto PrimaryCategory,

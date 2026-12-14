@@ -32,6 +32,7 @@ internal sealed class Place
     public byte? PriceLevel { get; private set; }
     public bool IsHiddenGem { get; private set; }
     public bool IsSurpriseEligible { get; private set; }
+    public bool? IsCult { get; private set; }
     public short? TypicalVisitMinutes { get; private set; }
 
     public Point Location { get; private set; } = null!;
@@ -79,6 +80,7 @@ internal sealed class Place
         PriceLevel = data.PriceLevel,
         IsHiddenGem = data.IsHiddenGem,
         IsSurpriseEligible = data.IsSurpriseEligible,
+        IsCult = data.IsCult,
         TypicalVisitMinutes = data.TypicalVisitMinutes,
         Location = data.Location,
         Address = data.Address,
@@ -114,6 +116,7 @@ internal sealed record NewPlaceData(
     byte? PriceLevel,
     bool IsHiddenGem,
     bool IsSurpriseEligible,
+    bool? IsCult,
     short? TypicalVisitMinutes,
     Point Location,
     string? Address,
