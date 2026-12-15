@@ -15,7 +15,7 @@
      - Public URLs use slugs; ids stay internal-ish.
      - Timestamps are UTC, DATETIME2(0).
      - English is the canonical language on base tables; other languages
-       go in *Translations tables (ka = Georgian, ru = Russian, ...).
+       go in *Translations tables (ka = Georgian, ...).
      - Status columns are TINYINT backed by C# enums, with CHECKs.
 
    Run against an empty database. Filtered and spatial indexes need these:
@@ -80,7 +80,7 @@ CREATE TABLE geo.Cities (
 
 CREATE TABLE geo.CityTranslations (
     CityId          INT              NOT NULL,
-    LanguageCode    VARCHAR(10)      NOT NULL,          -- BCP 47: 'ka', 'ru'
+    LanguageCode    VARCHAR(10)      NOT NULL,          -- BCP 47: 'ka'
     Name            NVARCHAR(100)    NOT NULL,
     Intro           NVARCHAR(2000)   NULL,
     CONSTRAINT PK_CityTranslations PRIMARY KEY (CityId, LanguageCode),

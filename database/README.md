@@ -6,6 +6,8 @@ SQL Server, one database, one SQL schema per backend module.
 |---|---|
 | `schema/001_initial_schema.sql` | Creates all schemas, tables, constraints, indexes. Run against an empty DB. |
 | `schema/002_user_passwords.sql` | Adds `PasswordHash` to `identity.Users` for sign-in. |
+| `schema/003_places_is_cult.sql` | Adds the nullable `IsCult` flag to `places.Places`. |
+| `schema/004_taxonomy_timestamps.sql` | Adds `CreatedAt` and `UpdatedAt` to categories, moods and tags. |
 | `seed/001_reference_data.sql` | Tbilisi, 14 neighborhoods, categories, moods, tags. Re-runnable. |
 | `seed/002_sample_places.sql` | Sample Tbilisi places, collections and an itinerary (draft content). Re-runnable. |
 
@@ -13,7 +15,7 @@ These scripts are the **source of truth** for the schema. `backend/src/WeirdPlac
 applies them with DbUp: schema scripts run once each, in name order; seed scripts run every time.
 EF Core maps onto the tables but does not manage migrations. See `backend/README.md` for why.
 
-To change the schema, add the next numbered script (`schema/002_<what>.sql`). Never edit a
+To change the schema, add the next numbered script (`schema/005_<what>.sql`). Never edit a
 script that has already been applied anywhere.
 
 Running the scripts by hand also works:
@@ -21,6 +23,8 @@ Running the scripts by hand also works:
 ```bash
 sqlcmd -S localhost -d WeirdPlaces -i schema/001_initial_schema.sql
 sqlcmd -S localhost -d WeirdPlaces -i schema/002_user_passwords.sql
+sqlcmd -S localhost -d WeirdPlaces -i schema/003_places_is_cult.sql
+sqlcmd -S localhost -d WeirdPlaces -i schema/004_taxonomy_timestamps.sql
 sqlcmd -S localhost -d WeirdPlaces -i seed/001_reference_data.sql
 sqlcmd -S localhost -d WeirdPlaces -i seed/002_sample_places.sql
 ```

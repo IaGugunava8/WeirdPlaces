@@ -1,12 +1,9 @@
-using System.Globalization;
 using System.Security.Claims;
 using System.Text;
-using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Routing;
-using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using NetTopologySuite;
 using NetTopologySuite.Geometries;
@@ -51,7 +48,7 @@ internal sealed record CreatePlaceRequest(
 
 internal sealed record CreatedPlace(Guid Id, string Slug, string City, PlaceStatus Status);
 
-internal static partial class CreatePlaceEndpoint
+internal static class CreatePlaceEndpoint
 {
     private const int MaxSlugLength = 128;
 
@@ -113,8 +110,8 @@ internal static partial class CreatePlaceEndpoint
         }
 
         var requestedSlug = Text("slug", request.Slug, MaxSlugLength, "Slug")?.ToLowerInvariant();
-        if (requestedSlug is not null && !SlugPattern().IsMatch(requestedSlug))
-            Error("slug", "Use lowercase letters, digits and single hyphens, like cafe-gabriadze.");
+        if (requestedSlug is not null && !TaxonomyHelper.IsValidSlug(requestedSlug))
+            Error("slug", "Use lowercase letters, digits and single hyphens");
 
         // ---- numbers ----
         if (request.WeirdnessLevel is not (>= 1 and <= 5)) Error("weirdnessLevel", "Weirdness must be from 1 to 5.");
@@ -161,7 +158,7 @@ internal static partial class CreatePlaceEndpoint
             }
             else
             {
-                slug = await FreeSlugAsync(db, cityRef.Id, Slugify(name), ct);
+                slug = await FreeSlugAsync(db, cityRef.Id, TaxonomyHelper.Slugify(name, "place", MaxSlugLength), ct);
             }
         }
 
@@ -185,7 +182,7 @@ internal static partial class CreatePlaceEndpoint
         {
             await db.SaveChangesAsync(ct);
         }
-        catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 })
+        catch (DbUpdateException ex) when (TaxonomyHelper.IsUniqueViolation(ex))
         {
             // Someone took the slug between our check and the insert.
             return TypedResults.ValidationProblem(new Dictionary<string, string[]>
@@ -199,22 +196,6 @@ internal static partial class CreatePlaceEndpoint
             new CreatedPlace(place.Id, place.Slug, cityRef.Slug, place.Status));
     }
 
-    /// <summary>"Café Gabriadze!" → "cafe-gabriadze". Falls back to "place" for names with no Latin letters.</summary>
-    internal static string Slugify(string name)
-    {
-        var builder = new StringBuilder(name.Length);
-        foreach (var ch in name.Normalize(NormalizationForm.FormD))
-        {
-            if (CharUnicodeInfo.GetUnicodeCategory(ch) == UnicodeCategory.NonSpacingMark) continue;
-            var lower = char.ToLowerInvariant(ch);
-            builder.Append(lower is >= 'a' and <= 'z' or >= '0' and <= '9' ? lower : '-');
-        }
-
-        var slug = HyphenRuns().Replace(builder.ToString(), "-").Trim('-');
-        if (slug.Length > MaxSlugLength - 4) slug = slug[..(MaxSlugLength - 4)].TrimEnd('-');
-        return slug.Length == 0 ? "place" : slug;
-    }
-
     private static async Task<string> FreeSlugAsync(PlacesDbContext db, int cityId, string baseSlug, CancellationToken ct)
     {
         var taken = await db.Places
@@ -222,17 +203,6 @@ internal static partial class CreatePlaceEndpoint
             .Select(p => p.Slug)
             .ToListAsync(ct);
 
-        if (!taken.Contains(baseSlug)) return baseSlug;
-        for (var n = 2; ; n++)
-        {
-            var candidate = $"{baseSlug}-{n}";
-            if (!taken.Contains(candidate)) return candidate;
-        }
+        return TaxonomyHelper.PickFreeSlug(baseSlug, taken);
     }
-
-    [GeneratedRegex("^[a-z0-9]+(-[a-z0-9]+)*$")]
-    private static partial Regex SlugPattern();
-
-    [GeneratedRegex("-{2,}")]
-    private static partial Regex HyphenRuns();
 }

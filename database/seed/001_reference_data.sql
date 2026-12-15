@@ -18,7 +18,7 @@ IF NOT EXISTS (SELECT 1 FROM geo.Cities WHERE Slug = 'tbilisi')
 DECLARE @Tbilisi INT = (SELECT Id FROM geo.Cities WHERE Slug = 'tbilisi');
 
 MERGE geo.CityTranslations AS t
-USING (VALUES (@Tbilisi, 'ka', N'თბილისი'), (@Tbilisi, 'ru', N'Тбилиси')) AS s (CityId, LanguageCode, Name)
+USING (VALUES (@Tbilisi, 'ka', N'თბილისი')) AS s (CityId, LanguageCode, Name)
    ON t.CityId = s.CityId AND t.LanguageCode = s.LanguageCode
 WHEN NOT MATCHED THEN INSERT (CityId, LanguageCode, Name) VALUES (s.CityId, s.LanguageCode, s.Name);
 
