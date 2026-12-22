@@ -21,12 +21,12 @@ internal sealed class Category
 
     public static Category Create(CategoryData data, DateTime now) => new()
     {
-        ParentId = data.parentId,
-        Slug = data.slug,
-        Name = data.name,
-        Description = data.description,
-        IconKey = data.iconKey,
-        SortOrder = data.sortOrder,
+        ParentId = data.ParentId,
+        Slug = data.Slug,
+        Name = data.Name,
+        Description = data.Description,
+        IconKey = data.IconKey,
+        SortOrder = data.SortOrder,
         CreatedAt = now,
         UpdatedAt = now
     };
@@ -49,11 +49,11 @@ internal sealed class Mood
     
     public static Mood Create(MoodData data, DateTime now) => new()
     {
-        Slug = data.slug,
-        Name = data.name,
-        Prompt = data.prompt,
-        ColorHex = data.colorhex,
-        SortOrder = data.sortOrder,
+        Slug = data.Slug,
+        Name = data.Name,
+        Prompt = data.Prompt,
+        ColorHex = data.ColorHex,
+        SortOrder = data.SortOrder,
         CreatedAt = now,
         UpdatedAt = now
     };
@@ -72,31 +72,31 @@ internal sealed class Tag
 
     public static Tag Create(TagData data, DateTime now) => new()
     {
-        Slug = data.slug,
-        Name = data.name,
+        Slug = data.Slug,
+        Name = data.Name,
         CreatedAt = now,
         UpdatedAt = now
     };
 }
 
 internal sealed record CategoryData(
-    int? parentId,
-    string slug,
-    string name,
-    string? description,
-    string? iconKey,
-    int sortOrder
+    int? ParentId,
+    string Slug,
+    string Name,
+    string? Description,
+    string? IconKey,
+    int SortOrder
 );
     
 internal sealed record MoodData(
-    string slug,
-    string name,
-    string? prompt,
-    string? colorhex,
-    int sortOrder
+    string Slug,
+    string Name,
+    string? Prompt,
+    string? ColorHex,
+    int SortOrder
 );
 
 internal sealed record TagData(
-    string slug,
-    string name
+    string Slug,
+    string Name
 );
