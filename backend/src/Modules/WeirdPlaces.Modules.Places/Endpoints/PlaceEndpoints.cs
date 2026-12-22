@@ -71,6 +71,8 @@ internal static class PlaceEndpoints
         group.MapGet("/surprise", Surprise).WithSummary("Surprise Me: one random place matching the filters");
         group.MapGet("/{slug}", Get).WithSummary("Everything about one place");
         CreatePlaceEndpoint.Map(group);
+        CreateCategoryEndpoint.Map(api);
+        CreateMoodEndpoint.Map(api);
 
         api.MapGet("/taxonomy", Taxonomy).WithTags("Places").WithSummary("Categories, moods and tags");
     }

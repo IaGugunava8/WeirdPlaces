@@ -33,6 +33,17 @@ internal static partial class TaxonomyHelper
         return slug.Length == 0 ? fallback : slug;
     }
 
+    /// <summary>
+    /// Trims <paramref name="value"/> and returns null when it is blank. When the trimmed text is longer than
+    /// <paramref name="max"/>, reports an error through <paramref name="addError"/> (field, message).
+    /// </summary>
+    public static string? Text(string field, string? value, int max, string label, Action<string, string> addError)
+    {
+        var trimmed = string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+        if (trimmed is not null && trimmed.Length > max) addError(field, $"{label} can be at most {max} characters.");
+        return trimmed;
+    }
+
     /// <summary>True for lowercase letters and digits separated by single hyphens, like "cafe-gabriadze".</summary>
     public static bool IsValidSlug(string slug) => SlugPattern().IsMatch(slug);
 

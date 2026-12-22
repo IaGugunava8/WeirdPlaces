@@ -79,12 +79,8 @@ internal static class CreatePlaceEndpoint
         var errors = new Dictionary<string, string[]>();
         void Error(string field, string message) => errors.TryAdd(field, [message]);
 
-        string? Text(string field, string? value, int max, string label)
-        {
-            var trimmed = string.IsNullOrWhiteSpace(value) ? null : value.Trim();
-            if (trimmed is not null && trimmed.Length > max) Error(field, $"{label} can be at most {max} characters.");
-            return trimmed;
-        }
+        string? Text(string field, string? value, int max, string label) =>
+            TaxonomyHelper.Text(field, value, max, label, Error);
 
         // ---- text ----
         var name = Text("name", request.Name, 200, "Name");
